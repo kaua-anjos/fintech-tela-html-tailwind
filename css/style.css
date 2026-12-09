@@ -1,0 +1,37 @@
+:root {
+  --fintech-bg: #f1f5f9;
+  --fintech-surface: #ffffff;
+  --fintech-border: #e2e8f0;
+  --fintech-radius: 1rem;
+  --fintech-shadow: 0 6px 20px -8px rgba(11, 19, 43, 0.14);
+}
+
+.fintech-body {
+  background-color: var(--fintech-bg);
+  scroll-behavior: smooth;
+}
+
+.fintech-card {
+  border-radius: var(--fintech-radius);
+  box-shadow: var(--fintech-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fintech-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(11, 19, 43, 0.2);
+}
+
+.fintech-badge-card {
+  box-shadow: 0 2px 8px -4px rgba(11, 19, 43, 0.12);
+}
+
+.fintech-progress-bar {
+  transition: width 0.35s ease;
+}
+
+@media (max-width: 639px) {
+  .fintech-card {
+    border-radius: 0.875rem;
+  }
+}

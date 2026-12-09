@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintech Pulse — Painel Financeiro</title>
+
+  <!-- Fonte limpa e moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN para abrir diretamente no navegador sem build obrigatório -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              900: '#0b132b',
+              800: '#1c2541',
+              700: '#263459',
+              500: '#10b981',
+              400: '#34d399',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Folha de estilos externa separada (regra da atividade) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="fintech-body bg-slate-100 text-slate-800 antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Cabeçalho -->
+    <header class="fintech-header bg-brand-900 text-white border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-400/40 flex items-center justify-center text-brand-400 font-bold text-lg">
+            FP
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-widest text-brand-400 font-semibold">Fintech Pulse</p>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight">Controle Financeiro Pessoal</h1>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-2 text-sm">
+          <a href="#resumo" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-medium">Visão Geral</a>
+          <a href="#metas" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-white/5 hover:text-white transition">Metas &amp; Investimentos</a>
+          <a href="#movimentacoes" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-white/5 hover:text-white transition">Lançamentos</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main id="resumo" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <!-- Boas-vindas e período -->
+      <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+            Conta Principal • Dezembro 2026
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Olá, Marina</h2>
+          <p class="text-sm text-slate-600">Acompanhe seu saldo consolidado, entradas, gastos e progresso das suas metas.</p>
+        </div>
+        <div class="fintech-badge-card bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm">
+          <span class="text-slate-500 block text-xs">Conta Conectada</span>
+          <span class="font-semibold text-slate-800">Conta Corrente • Ag. 0001</span>
+        </div>
+      </section>
+
+      <!-- Cards de indicadores -->
+      <section aria-label="Indicadores financeiros" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="fintech-card bg-brand-800 text-white rounded-2xl p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-slate-300">Saldo Total</p>
+          <p class="text-2xl sm:text-3xl font-bold mt-2">R$ 14.850,00</p>
+          <p class="text-xs text-brand-400 mt-3 font-medium">+8,4% em relação ao mês anterior</p>
+        </article>
+
+        <article class="fintech-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-slate-500">Receitas do Mês</p>
+          <p class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-2">R$ 7.200,00</p>
+          <p class="text-xs text-slate-500 mt-3">Salário e rendimentos confirmados</p>
+        </article>
+
+        <article class="fintech-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-slate-500">Despesas do Mês</p>
+          <p class="text-2xl sm:text-3xl font-bold text-rose-600 mt-2">R$ 3.490,00</p>
+          <p class="text-xs text-slate-500 mt-3">48,4% da receita mensal utilizada</p>
+        </article>
+
+        <article class="fintech-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-slate-500">Total Investido</p>
+          <p class="text-2xl sm:text-3xl font-bold text-brand-800 mt-2">R$ 9.400,00</p>
+          <p class="text-xs text-emerald-700 mt-3 font-medium">Tesouro Selic e ETFs</p>
+        </article>
+      </section>
+
+      <!-- Metas e Investimentos -->
+      <section id="metas" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 fintech-card bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Metas Financeiras</h3>
+              <p class="text-xs text-slate-500">Progresso dos seus objetivos de curto e médio prazo</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">2 metas ativas</span>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span class="text-slate-800">Reserva de Emergência</span>
+                <span class="text-slate-700">R$ 12.000 / R$ 15.000 (80%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="fintech-progress-bar h-full w-4/5 bg-emerald-500 rounded-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span class="text-slate-800">Viagem de Fim de Ano</span>
+                <span class="text-slate-700">R$ 3.600 / R$ 6.000 (60%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="fintech-progress-bar h-full w-3/5 bg-brand-800 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="fintech-card bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Carteira &amp; Dívidas</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Panorama rápido das posições</p>
+
+            <ul class="mt-4 space-y-3 text-sm">
+              <li class="flex items-center justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-600">Tesouro Selic 2029</span>
+                <span class="font-semibold text-slate-900">R$ 6.200,00</span>
+              </li>
+              <li class="flex items-center justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-600">Fundo Multimercado</span>
+                <span class="font-semibold text-slate-900">R$ 3.200,00</span>
+              </li>
+              <li class="flex items-center justify-between py-2">
+                <span class="text-slate-600">Parcelas em Aberto</span>
+                <span class="font-semibold text-amber-700">R$ 850,00</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+            Próximo vencimento: <strong class="text-slate-700">15/12/2026</strong>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Tabela de movimentações -->
+      <section id="movimentacoes" class="fintech-card bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Últimas Movimentações</h3>
+            <p class="text-xs text-slate-500">Entradas e saídas registradas na conta principal</p>
+          </div>
+          <span class="text-xs text-slate-500">Exibindo 4 registros recentes</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                <th class="py-3 pr-4 font-semibold">Descrição</th>
+                <th class="py-3 px-4 font-semibold">Categoria</th>
+                <th class="py-3 px-4 font-semibold">Data</th>
+                <th class="py-3 pl-4 font-semibold text-right">Valor</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 pr-4 font-medium text-slate-900">Salário Mensal</td>
+                <td class="py-3.5 px-4 text-slate-600">Renda</td>
+                <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">05/12/2026</td>
+                <td class="py-3.5 pl-4 text-right font-semibold text-emerald-600 whitespace-nowrap">+ R$ 7.200,00</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 pr-4 font-medium text-slate-900">Supermercado Semanal</td>
+                <td class="py-3.5 px-4 text-slate-600">Alimentação</td>
+                <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">06/12/2026</td>
+                <td class="py-3.5 pl-4 text-right font-semibold text-rose-600 whitespace-nowrap">- R$ 640,00</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 pr-4 font-medium text-slate-900">Aplicação Tesouro Selic</td>
+                <td class="py-3.5 px-4 text-slate-600">Investimentos</td>
+                <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">07/12/2026</td>
+                <td class="py-3.5 pl-4 text-right font-semibold text-brand-800 whitespace-nowrap">- R$ 1.200,00</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 pr-4 font-medium text-slate-900">Energia e Internet</td>
+                <td class="py-3.5 px-4 text-slate-600">Moradia</td>
+                <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">08/12/2026</td>
+                <td class="py-3.5 pl-4 text-right font-semibold text-rose-600 whitespace-nowrap">- R$ 310,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 text-xs text-slate-500">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Fintech Pulse • Projeto Acadêmico</span>
+        <span>HTML5 + CSS3 + Tailwind CSS</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
